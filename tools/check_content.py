@@ -8,7 +8,7 @@ def chk_blocks(bl, where, tips_ok):
         if isinstance(b, str): continue
         if not isinstance(b, dict) or len(b) != 1: err.append(f"{where}: bad block {str(b)[:60]}"); continue
         k = next(iter(b))
-        if k not in ("list", "table", "code", "tip"): err.append(f"{where}: unknown block '{k}'")
+        if k not in ("list", "table", "code", "tip", "diagram"): err.append(f"{where}: unknown block '{k}'")
         if k == "tip" and not tips_ok: err.append(f"{where}: tips are only for friend explanations")
 for s in c["sections"]:
     for pk in s["packets"]:

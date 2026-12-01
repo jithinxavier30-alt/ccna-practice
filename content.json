@@ -1,6 +1,6 @@
 {
  "title": "CCNA Master Class Notes - Jithin",
- "version": "1.1",
+ "version": "1.2",
  "updated": "2026-12-01",
  "sections": [
   {
@@ -6213,11 +6213,12 @@
         "To let computers and networks of different architectures communicate, the **7-layered OSI model** was introduced by the **International Organization for Standardization (ISO) in 1984**.",
         "It is also called the OSI reference model or networking model."
        ]
-      }
+      },
+      "**Doubt to confirm:** the video description says ISO introduced it in 1984, but the speaker in the video says 1976. Ask your teacher which year to write."
      ],
      "friend": [
       "Friend, imagine two people who speak different languages and want to chat. They need a common set of rules. That is what the OSI model is for computers.",
-      "A Windows computer and a Mac are built differently. Still, they must send data to each other. So in **1984** a group called **ISO** made one common model with **7 layers**. Every computer follows it, so they understand each other.",
+      "A Windows computer and a Mac are built differently. Still, they must send data to each other. So **ISO** (the International Organization for Standardization) made one common model with **7 layers**. Every computer follows it, so they understand each other. (Its purpose is to guide hardware and software makers so their products work together.)",
       {
        "tip": "Like the postal system: a letter posted in Kerala reaches Delhi because every post office follows the same rules, even though the people and vehicles are different."
       }
@@ -6260,16 +6261,16 @@
        "s": "A standards body, not a company, made the model."
       },
       {
-       "q": "In which year was the OSI model introduced?",
+       "q": "The video says one computer runs Macintosh and the other runs Windows 10. What problem does this show?",
        "o": [
-        "1984",
-        "1994",
-        "1974",
-        "2004"
+        "Computers with different operating systems must still communicate",
+        "The cable is too long",
+        "The network card is missing",
+        "The IP address is wrong"
        ],
        "a": 0,
-       "e": "ISO introduced the 7-layered OSI model in 1984.",
-       "s": "It was introduced in 1984."
+       "e": "The video asks how two computers with different operating systems will communicate. The OSI model solves this.",
+       "s": "Two different systems need common rules to talk. OSI gives those rules."
       },
       {
        "q": "Why was the OSI model introduced?",
@@ -6351,6 +6352,9 @@
      ],
      "friend": [
       "Friend, there are 7 layers. The top one is the one you see, the bottom one is the wire.",
+      {
+       "diagram": "osi"
+      },
       "**7 Application** – the app you use, like a browser. **6 Presentation** – makes the data readable (format, compress, lock). **5 Session** – opens and closes the conversation. **4 Transport** – cuts data into pieces and checks they all arrive. **3 Network** – decides the address and the route. **2 Data Link** – hands data to the next device. **1 Physical** – the actual cable and signals.",
       {
        "tip": "Registered post: 7 you write the letter, 6 seal it in the right language, 5 note the registered number, 4 track it, 3 decide the route, 2 local van, 1 the road."
@@ -6484,6 +6488,9 @@
      ],
      "friend": [
       "Friend, think of sending a gift. You put it in a box, then in a bigger box, then in a courier bag. That is the **sender side**: each layer adds a wrapping as the data goes **down** from 7 to 1.",
+      {
+       "diagram": "osi"
+      },
       "At the other end, the receiver opens the bag, then the big box, then the small box. That is the **receiver side**: the data goes **up** from 1 to 7 and each layer removes its own wrapping.",
       {
        "tip": "When your ping failed, you checked the PC, then the ports, then the routes. That is the same idea: check from the bottom up."
@@ -6561,6 +6568,185 @@
        "a": 0,
        "e": "After the cable (1) comes the switch (2), then IP and routes (3).",
        "s": "Go up one layer at a time."
+      }
+     ]
+    },
+    {
+     "id": "s15p4",
+     "title": "Each layer in detail (from video)",
+     "note": [
+      {
+       "diagram": "osi"
+      },
+      {
+       "list": [
+        "**Which layer is layer 1?** It depends on your position. Sender side: Application is the first layer you touch. Receiver side: Physical is the first layer.",
+        "Top three layers (Application, Presentation, Session) = **software layers**. Bottom three (Network, Data Link, Physical) = **hardware layers** (router, switch, hub, UTP cable, RJ45).",
+        "Transport layer in the middle = **backbone / heart** of the OSI model. It connects the software layers and the hardware layers.",
+        "**Application:** interface to the user. Chrome, Firefox, Gmail, Dropbox. HTTP/HTTPS for web, FTP for file transfer.",
+        "**Presentation:** data translation, encryption (sender), decryption (receiver). The file extension (.mp3, .docx, .pdf) tells the PC which application opens the file.",
+        "**Session:** sets up the end-to-end connection and keeps it until all data is received. If data is lost, the sender is told. Called the end-to-end layer.",
+        "**Transport:** divides data into **segments**, flow control, error control. TCP = acknowledgement and re-sending, connection oriented, slower. UDP = fast, no session, no acknowledgement; video streaming uses it.",
+        "**Network:** logical addressing (IPv4, IPv6, layer 3 addressing), routing, path decision. Data unit = **packet**. Router is here.",
+        "**Data Link:** physical addressing (MAC address) to make a **frame**. Technique used: framing.",
+        "**Physical:** bits 0 and 1 become signals: electrical on an Ethernet LAN cable, light on optical fibre."
+       ]
+      }
+     ],
+     "friend": [
+      "Friend, here is the story from your video in short. A company in Qatar wants to send 400 pages to a company in Canada. Seven employees each do one job, and each one is one layer.",
+      {
+       "diagram": "osi"
+      },
+      "**Remember the data names going down:** data → **segments** (transport) → **packets** (network, with IP addresses) → **frames** (data link, with MAC addresses) → **bits and signals** (physical).",
+      {
+       "tip": "In the story, Abdul is the Application layer (boss with the data), Pintu translates (Presentation), Sakeb opens the connection (Session), Tuba splits 400 pages into 4 bundles (Transport), Noor writes the to and from addresses and picks the route (Network), Danish seals the envelopes (Data Link) and Peter carries them (Physical)."
+      }
+     ],
+     "quiz": [
+      {
+       "q": "Which layer is called the backbone (heart) of the OSI model?",
+       "o": [
+        "Transport",
+        "Session",
+        "Network",
+        "Application"
+       ],
+       "a": 0,
+       "e": "The Transport layer connects the software layers and the hardware layers.",
+       "s": "It is in the middle of the seven layers."
+      },
+      {
+       "q": "Which layers are the software layers?",
+       "o": [
+        "Application, Presentation, Session",
+        "Network, Data Link, Physical",
+        "Transport, Network, Data Link",
+        "Session, Transport, Network"
+       ],
+       "a": 0,
+       "e": "The top three layers are the software layers.",
+       "s": "Software layers are the top three."
+      },
+      {
+       "q": "Which layers are the hardware layers?",
+       "o": [
+        "Network, Data Link, Physical",
+        "Application, Presentation, Session",
+        "Presentation, Session, Transport",
+        "Transport, Session, Application"
+       ],
+       "a": 0,
+       "e": "The bottom three layers use router, switch, hub, UTP cable and RJ45.",
+       "s": "Hardware layers are the bottom three."
+      },
+      {
+       "q": "What is the data unit at the Transport layer?",
+       "o": [
+        "Segment",
+        "Packet",
+        "Frame",
+        "Bits"
+       ],
+       "a": 0,
+       "e": "Transport divides data into segments.",
+       "s": "Transport makes segments."
+      },
+      {
+       "q": "What is the data unit at the Network layer?",
+       "o": [
+        "Packet",
+        "Segment",
+        "Frame",
+        "Bits"
+       ],
+       "a": 0,
+       "e": "The Network layer works with packets, with IP addresses added.",
+       "s": "Network makes packets."
+      },
+      {
+       "q": "What is the data unit at the Data Link layer?",
+       "o": [
+        "Frame",
+        "Packet",
+        "Segment",
+        "Bits"
+       ],
+       "a": 0,
+       "e": "Data Link adds MAC addresses to make a frame.",
+       "s": "Data Link makes frames."
+      },
+      {
+       "q": "Which layer adds the sender and receiver MAC address?",
+       "o": [
+        "Data Link",
+        "Network",
+        "Transport",
+        "Session"
+       ],
+       "a": 0,
+       "e": "The Data Link layer adds MAC addresses (physical addressing).",
+       "s": "MAC address = physical address = Data Link."
+      },
+      {
+       "q": "Which layer adds the sender and receiver IP address?",
+       "o": [
+        "Network",
+        "Data Link",
+        "Physical",
+        "Presentation"
+       ],
+       "a": 0,
+       "e": "The Network layer does logical (IP) addressing.",
+       "s": "IP address = logical address = Network."
+      },
+      {
+       "q": "Which protocol acknowledges data and re-sends lost segments?",
+       "o": [
+        "TCP",
+        "UDP",
+        "HTTP",
+        "FTP"
+       ],
+       "a": 0,
+       "e": "TCP is connection oriented and re-sends lost data.",
+       "s": "TCP checks that data arrived."
+      },
+      {
+       "q": "Which protocol is fast, with no session and no acknowledgement (used for video streaming)?",
+       "o": [
+        "UDP",
+        "TCP",
+        "HTTPS",
+        "FTP"
+       ],
+       "a": 0,
+       "e": "UDP is fast and does not care if data arrives.",
+       "s": "UDP is the fast one with no checking."
+      },
+      {
+       "q": "What does the Presentation layer do?",
+       "o": [
+        "Translates, encrypts and decrypts data",
+        "Divides data into segments",
+        "Chooses the route",
+        "Sends light signals"
+       ],
+       "a": 0,
+       "e": "Presentation does translation, encryption and decryption.",
+       "s": "It makes data readable in the right format."
+      },
+      {
+       "q": "Which layer converts bits into electrical or light signals?",
+       "o": [
+        "Physical",
+        "Data Link",
+        "Network",
+        "Session"
+       ],
+       "a": 0,
+       "e": "Physical sends electrical signals on LAN cable and light on optical fibre.",
+       "s": "The wire layer makes the signals."
       }
      ]
     }

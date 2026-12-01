@@ -96,3 +96,7 @@ label.small{display:block}
 #modal.show{display:flex}
 .modalcard{background:var(--card);width:100%;max-width:560px;border-radius:18px 18px 0 0;padding:18px;max-height:85vh;overflow:auto}
 @media (min-width:700px){ #modal{align-items:center} .modalcard{border-radius:18px} .wrap{padding-top:24px} }
+
+.osi{margin:10px 0} .osil{display:flex;justify-content:space-between;align-items:center;width:100%;margin:4px 0;padding:11px 12px;border:0;border-radius:10px;color:#fff;font-size:1rem;text-align:left;opacity:.82}
+.osil span{font-size:.72rem;opacity:.9} .osil.on{opacity:1;outline:3px solid var(--ink);transform:scale(1.02)}
+.osi-info{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;min-height:70px} .osi-info h4{margin:0 0 4px} .osi-info p{margin:4px 0}

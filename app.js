@@ -133,9 +133,45 @@ function blocks(list) {
     if (b.list) return `<ul>${b.list.map((x) => `<li>${fmt(x)}</li>`).join("")}</ul>`;
     if (b.table) return `<div class="tablewrap"><table><thead><tr>${b.table[0].map((c) => `<th>${fmt(c)}</th>`).join("")}</tr></thead><tbody>${b.table.slice(1).map((r) => `<tr>${r.map((c) => `<td>${fmt(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
     if (b.code) return `<pre class="code">${RC ? wrapWords(esc(b.code)) : esc(b.code)}</pre>`;
+    if (b.diagram === "osi") return osiDiagram();
     if (b.tip) return state.settings.tips ? `<div class="tip"><span class="tipmark">💡 Everyday example (not from your notes)</span>${fmt(b.tip)}</div>` : "";
     return "";
   }).join("");
+}
+
+
+// ---------------- OSI interactive diagram ----------------
+const OSI = [
+  [7, "Application", "#4f8ef7", "Software layer", "Gives the user an interface: Chrome, Firefox, Gmail, Dropbox. Uses protocols like HTTP, HTTPS and FTP.", "Data", "The user creates data in an application (the 400 pages).", "Opens the data in that specific application."],
+  [6, "Presentation", "#7a6cf0", "Software layer", "Translates data, encrypts it (sender) and decrypts it (receiver). File types such as .mp3, .docx, .pdf show how data is presented.", "Data", "Translates the data (Arabic to English in the story) and encrypts it.", "Decrypts and converts the data back to the same format (.mp3, .docx, .pdf)."],
+  [5, "Session", "#2fa8a0", "Software layer", "Sets up an end-to-end connection and keeps it until all data has reached the other side. Also called the end-to-end layer.", "Data", "Contacts the receiver, checks availability, opens the connection.", "Confirms all data was received, then closes the connection."],
+  [4, "Transport", "#3aa655", "Backbone (heart) of the OSI model", "Divides data into segments, does flow control and error control. Protocols: TCP (acknowledges, re-sends lost data) and UDP (fast, no session, no acknowledgement, used for video streaming).", "Segment", "Divides the data into small segments (4 sets of 100 pages).", "Joins the segments back into one."],
+  [3, "Network", "#d9a21b", "Hardware layer", "Logical addressing (IPv4, IPv6), routing and path decision. Data unit: packet. Router works here.", "Packet", "Adds sender and receiver IP address on each segment and decides the route.", "Checks the IP address is its own and passes the packet up."],
+  [2, "Data Link", "#e07a2e", "Hardware layer", "Physical addressing: adds sender and receiver MAC address to make a frame (framing). Lets upper layers use the media.", "Frame", "Adds sender and receiver MAC address to make a frame.", "Converts the bits back into a frame and passes it up."],
+  [1, "Physical", "#c8493f", "Hardware layer", "Converts bits (0 and 1) into signals and sends them on the media: electrical signal on LAN cable, light signal on optical fibre.", "Bits", "Sends the frame as signals on the cable or fibre.", "Receives the signals and converts them to bits 0 and 1."]
+];
+function osiInfo(root, i, dir) {
+  const L = OSI[i];
+  root.querySelectorAll(".osil").forEach((b, k) => b.classList.toggle("on", k === i));
+  let extra = "";
+  if (dir === "down") extra = `<p><b>Sender:</b> ${L[6]}</p>`;
+  else if (dir === "up") extra = `<p><b>Receiver:</b> ${L[7]}</p>`;
+  else extra = `<p><b>Sender:</b> ${L[6]}</p><p><b>Receiver:</b> ${L[7]}</p>`;
+  root.querySelector(".osi-info").innerHTML = `<h4>Layer ${L[0]} – ${L[1]}</h4><p class="muted small">${L[3]} · data unit: ${L[5]}</p><p>${L[4]}</p>${extra}`;
+}
+window.osiTap = (el) => { const r = el.closest(".osi"); clearInterval(r._t); osiInfo(r, +el.dataset.i, ""); };
+window.osiPlay = (el, dir) => {
+  const r = el.closest(".osi"); clearInterval(r._t);
+  const order = dir === "down" ? [0, 1, 2, 3, 4, 5, 6] : [6, 5, 4, 3, 2, 1, 0];
+  let n = 0;
+  const step = () => { if (n >= 7) { clearInterval(r._t); return; } osiInfo(r, order[n++], dir); };
+  step(); r._t = setInterval(step, 1800);
+};
+function osiDiagram() {
+  return `<div class="osi"><p class="small muted">Tap a layer to see what it does. Or press a button to watch the data go through the layers.</p>` +
+    OSI.map((L, i) => `<button class="osil" data-i="${i}" style="background:${L[2]}" onclick="osiTap(this)"><b>${L[0]}</b> ${L[1]}<span>${L[3].split(" (")[0]}</span></button>`).join("") +
+    `<div class="osi-info">Tap a layer above.</div>` +
+    `<div class="row"><button class="btn" onclick="osiPlay(this,'down')">▶ Sender: 7 → 1</button><button class="btn" onclick="osiPlay(this,'up')">▲ Receiver: 1 → 7</button></div></div>`;
 }
 
 // ---------------- read aloud ----------------
