@@ -1,7 +1,7 @@
 {
  "title": "CCNA Master Class Notes - Jithin",
- "version": "1.0",
- "updated": "2026-11-30",
+ "version": "1.1",
+ "updated": "2026-12-01",
  "sections": [
   {
    "id": "s1",
@@ -6191,6 +6191,376 @@
        "a": 0,
        "e": "Router(config)# config mode (interface, ip route, passwords, hostname).",
        "s": "These are config-mode commands."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s15",
+   "title": "15. OSI model (from video)",
+   "packets": [
+    {
+     "id": "s15p1",
+     "title": "What is the OSI model and why",
+     "note": [
+      "**OSI** = Open System Interconnection model (from your video).",
+      {
+       "list": [
+        "It explains how data is transferred from one computer to another in a computer network.",
+        "Simplest network: two computers joined with a LAN cable and RJ45 connectors, sharing data with the help of a network card.",
+        "Problem: if one computer runs Microsoft Windows and the other runs MAC OS, how will they communicate?",
+        "To let computers and networks of different architectures communicate, the **7-layered OSI model** was introduced by the **International Organization for Standardization (ISO) in 1984**.",
+        "It is also called the OSI reference model or networking model."
+       ]
+      }
+     ],
+     "friend": [
+      "Friend, imagine two people who speak different languages and want to chat. They need a common set of rules. That is what the OSI model is for computers.",
+      "A Windows computer and a Mac are built differently. Still, they must send data to each other. So in **1984** a group called **ISO** made one common model with **7 layers**. Every computer follows it, so they understand each other.",
+      {
+       "tip": "Like the postal system: a letter posted in Kerala reaches Delhi because every post office follows the same rules, even though the people and vehicles are different."
+      }
+     ],
+     "quiz": [
+      {
+       "q": "What does OSI stand for?",
+       "o": [
+        "Open System Interconnection",
+        "Open Source Internet",
+        "Online System Internet",
+        "Operating System Interface"
+       ],
+       "a": 0,
+       "e": "OSI means Open System Interconnection model.",
+       "s": "OSI is the short form of Open System Interconnection."
+      },
+      {
+       "q": "How many layers does the OSI model have?",
+       "o": [
+        "7",
+        "4",
+        "5",
+        "9"
+       ],
+       "a": 0,
+       "e": "It is the 7-layered OSI model.",
+       "s": "Count the layers: Application down to Physical makes seven."
+      },
+      {
+       "q": "Which organization introduced the OSI model?",
+       "o": [
+        "International Organization for Standardization (ISO)",
+        "Cisco",
+        "Microsoft",
+        "Apple"
+       ],
+       "a": 0,
+       "e": "ISO introduced it.",
+       "s": "A standards body, not a company, made the model."
+      },
+      {
+       "q": "In which year was the OSI model introduced?",
+       "o": [
+        "1984",
+        "1994",
+        "1974",
+        "2004"
+       ],
+       "a": 0,
+       "e": "ISO introduced the 7-layered OSI model in 1984.",
+       "s": "It was introduced in 1984."
+      },
+      {
+       "q": "Why was the OSI model introduced?",
+       "o": [
+        "So computers and networks of different architectures can communicate",
+        "To make cables faster",
+        "To sell more routers",
+        "To replace IP addresses"
+       ],
+       "a": 0,
+       "e": "It allows communication between computers of different architectures, such as Windows and Mac.",
+       "s": "It gives everyone common rules so Windows and Mac can talk."
+      },
+      {
+       "q": "Two computers joined with a LAN cable and RJ45 connectors share data with the help of what?",
+       "o": [
+        "A network card",
+        "A hard disk",
+        "A printer",
+        "A firewall"
+       ],
+       "a": 0,
+       "e": "The video says the computers share data with the help of a network card.",
+       "s": "Each computer needs a network card to connect the cable."
+      }
+     ]
+    },
+    {
+     "id": "s15p2",
+     "title": "The 7 layers (order and job)",
+     "note": [
+      "**The 7 layers, top (7) to bottom (1):**",
+      {
+       "table": [
+        [
+         "No.",
+         "Layer",
+         "Job (from chat)"
+        ],
+        [
+         "7",
+         "Application",
+         "The program you use talks to the network (browser, email)"
+        ],
+        [
+         "6",
+         "Presentation",
+         "Format, translate, compress, encrypt the data"
+        ],
+        [
+         "5",
+         "Session",
+         "Start, keep and end the conversation"
+        ],
+        [
+         "4",
+         "Transport",
+         "Break data into pieces, make sure all arrive"
+        ],
+        [
+         "3",
+         "Network",
+         "Choose the address and the best route (IP address, routers)"
+        ],
+        [
+         "2",
+         "Data Link",
+         "Move data to the next device on the same network (MAC address, switch)"
+        ],
+        [
+         "1",
+         "Physical",
+         "Cables, signals and bits (0s and 1s)"
+        ]
+       ]
+      },
+      "Memory line (from chat): **A**ll **P**eople **S**eem **T**o **N**eed **D**ata **P**rocessing.",
+      "Router = layer 3, switch = layer 2, cable = layer 1 (from chat)."
+     ],
+     "friend": [
+      "Friend, there are 7 layers. The top one is the one you see, the bottom one is the wire.",
+      "**7 Application** – the app you use, like a browser. **6 Presentation** – makes the data readable (format, compress, lock). **5 Session** – opens and closes the conversation. **4 Transport** – cuts data into pieces and checks they all arrive. **3 Network** – decides the address and the route. **2 Data Link** – hands data to the next device. **1 Physical** – the actual cable and signals.",
+      {
+       "tip": "Registered post: 7 you write the letter, 6 seal it in the right language, 5 note the registered number, 4 track it, 3 decide the route, 2 local van, 1 the road."
+      },
+      "**Remember the order with:** All People Seem To Need Data Processing."
+     ],
+     "quiz": [
+      {
+       "q": "Which is layer 7 of the OSI model?",
+       "o": [
+        "Application",
+        "Physical",
+        "Network",
+        "Session"
+       ],
+       "a": 0,
+       "e": "Layer 7 is the Application layer.",
+       "s": "The top layer is the one you use directly."
+      },
+      {
+       "q": "Which is layer 1 of the OSI model?",
+       "o": [
+        "Physical",
+        "Application",
+        "Transport",
+        "Data Link"
+       ],
+       "a": 0,
+       "e": "Layer 1 is the Physical layer: cables, signals and bits.",
+       "s": "The bottom layer is the wire."
+      },
+      {
+       "q": "Which layer decides the address and the best route (IP address, routers)?",
+       "o": [
+        "Network",
+        "Transport",
+        "Data Link",
+        "Session"
+       ],
+       "a": 0,
+       "e": "The Network layer (3) chooses the address and route.",
+       "s": "Routers work here."
+      },
+      {
+       "q": "Which layer moves data to the next device on the same network (MAC address, switch)?",
+       "o": [
+        "Data Link",
+        "Network",
+        "Physical",
+        "Presentation"
+       ],
+       "a": 0,
+       "e": "Data Link (layer 2) uses MAC addresses and switches.",
+       "s": "Switches work here."
+      },
+      {
+       "q": "Which layer breaks data into pieces and makes sure all arrive?",
+       "o": [
+        "Transport",
+        "Session",
+        "Application",
+        "Physical"
+       ],
+       "a": 0,
+       "e": "The Transport layer (4) does this.",
+       "s": "Think of the tracking of a parcel."
+      },
+      {
+       "q": "Which layer formats, translates, compresses and encrypts data?",
+       "o": [
+        "Presentation",
+        "Session",
+        "Network",
+        "Data Link"
+       ],
+       "a": 0,
+       "e": "The Presentation layer (6).",
+       "s": "It makes the data readable for the other side."
+      },
+      {
+       "q": "Which layer starts, keeps and ends the conversation?",
+       "o": [
+        "Session",
+        "Transport",
+        "Application",
+        "Network"
+       ],
+       "a": 0,
+       "e": "The Session layer (5).",
+       "s": "It opens and closes the chat."
+      },
+      {
+       "q": "At which layer does a router work?",
+       "o": [
+        "3 (Network)",
+        "1 (Physical)",
+        "2 (Data Link)",
+        "7 (Application)"
+       ],
+       "a": 0,
+       "e": "A router works at layer 3.",
+       "s": "A router uses IP addresses, which are layer 3."
+      },
+      {
+       "q": "At which layer does a switch work?",
+       "o": [
+        "2 (Data Link)",
+        "3 (Network)",
+        "1 (Physical)",
+        "4 (Transport)"
+       ],
+       "a": 0,
+       "e": "A switch works at layer 2.",
+       "s": "A switch uses MAC addresses, which are layer 2."
+      }
+     ]
+    },
+    {
+     "id": "s15p3",
+     "title": "How data flows: sender and receiver",
+     "note": [
+      {
+       "list": [
+        "Sender side: data starts at layer 7 and goes **down** to layer 1 (from chat).",
+        "Each layer adds its own information, like one more envelope (from chat).",
+        "Receiver side: data goes **up** from layer 1 to layer 7 (from chat).",
+        "Each layer removes its own envelope, called unwrapping (from chat).",
+        "Troubleshooting from the bottom: cable (layer 1), switch (layer 2), then IP and routes (layer 3) (from chat)."
+       ]
+      }
+     ],
+     "friend": [
+      "Friend, think of sending a gift. You put it in a box, then in a bigger box, then in a courier bag. That is the **sender side**: each layer adds a wrapping as the data goes **down** from 7 to 1.",
+      "At the other end, the receiver opens the bag, then the big box, then the small box. That is the **receiver side**: the data goes **up** from 1 to 7 and each layer removes its own wrapping.",
+      {
+       "tip": "When your ping failed, you checked the PC, then the ports, then the routes. That is the same idea: check from the bottom up."
+      }
+     ],
+     "quiz": [
+      {
+       "q": "On the sender side, in which direction does data go through the layers?",
+       "o": [
+        "From layer 7 down to layer 1",
+        "From layer 1 up to layer 7",
+        "Only layers 3 and 4",
+        "Only layer 1"
+       ],
+       "a": 0,
+       "e": "The sender starts at layer 7 and goes down to layer 1.",
+       "s": "The sender starts at the top."
+      },
+      {
+       "q": "On the receiver side, in which direction does data go?",
+       "o": [
+        "From layer 1 up to layer 7",
+        "From layer 7 down to layer 1",
+        "Only layer 7",
+        "It skips layers"
+       ],
+       "a": 0,
+       "e": "The receiver starts at layer 1 and goes up to layer 7.",
+       "s": "The receiver starts at the wire and finishes at the app."
+      },
+      {
+       "q": "What does each layer do on the sender side?",
+       "o": [
+        "Adds its own information (like an extra envelope)",
+        "Removes information",
+        "Deletes the data",
+        "Changes the IP address only"
+       ],
+       "a": 0,
+       "e": "Each layer adds its own information.",
+       "s": "Each layer wraps the data once more."
+      },
+      {
+       "q": "What does each layer do on the receiver side?",
+       "o": [
+        "Removes its own envelope (unwrapping)",
+        "Adds a new envelope",
+        "Encrypts the data again",
+        "Does nothing"
+       ],
+       "a": 0,
+       "e": "Each layer unwraps its own envelope.",
+       "s": "The receiver opens each wrapping."
+      },
+      {
+       "q": "Troubleshooting from the bottom, what do you check first?",
+       "o": [
+        "The cable (layer 1)",
+        "The IP routes (layer 3)",
+        "The application (layer 7)",
+        "The session (layer 5)"
+       ],
+       "a": 0,
+       "e": "Check the cable first, then the switch, then IP and routes.",
+       "s": "Start with the lowest layer: the wire."
+      },
+      {
+       "q": "Which layer is checked after the cable when troubleshooting?",
+       "o": [
+        "Switch (layer 2)",
+        "Application (layer 7)",
+        "Session (layer 5)",
+        "Presentation (layer 6)"
+       ],
+       "a": 0,
+       "e": "After the cable (1) comes the switch (2), then IP and routes (3).",
+       "s": "Go up one layer at a time."
       }
      ]
     }
