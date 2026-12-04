@@ -1,7 +1,7 @@
 {
  "title": "CCNA Master Class Notes - Jithin",
- "version": "1.2",
- "updated": "2026-12-01",
+ "version": "1.3",
+ "updated": "2026-12-04",
  "sections": [
   {
    "id": "s1",
@@ -6045,6 +6045,424 @@
        "s": "do write."
       }
      ]
+    },
+    {
+     "id": "s12p3",
+     "title": "Scenario 3: ring of 4 routers - networks and links",
+     "note": [
+      {
+       "code": "Router0 ---- Router2\n   |            |\nRouter1 ---- Router3"
+      },
+      {
+       "list": [
+        "Router0 top-left, Router2 top-right, Router1 bottom-left, Router3 bottom-right. Each router has 2 LANs and 2 serial links.",
+        "Each link is a /30 (mask 255.255.255.252). The two ends of one link are on **two different routers**."
+       ]
+      },
+      {
+       "table": [
+        [
+         "Router",
+         "LAN networks",
+         "Mask",
+         "Gateways"
+        ],
+        [
+         "Router0",
+         "172.17.0.0 and 172.17.16.0",
+         "/20 = 255.255.240.0",
+         "172.17.0.1, 172.17.16.1"
+        ],
+        [
+         "Router2",
+         "10.0.0.0 and 10.2.0.0",
+         "/15 = 255.254.0.0",
+         "10.0.0.1, 10.2.0.1"
+        ],
+        [
+         "Router1",
+         "192.168.100.0 and 192.168.100.8",
+         "/29 = 255.255.255.248",
+         "192.168.100.1, 192.168.100.9"
+        ],
+        [
+         "Router3",
+         "172.27.0.0 and 172.27.0.64",
+         "/26 = 255.255.255.192",
+         "172.27.0.1, 172.27.0.65"
+        ]
+       ]
+      },
+      {
+       "table": [
+        [
+         "Link",
+         "Network",
+         "One end",
+         "Other end"
+        ],
+        [
+         "Top",
+         "100.0.0.0 /30",
+         "Router0 .1",
+         "Router2 .2"
+        ],
+        [
+         "Left",
+         "100.0.0.4 /30",
+         "Router0 .5",
+         "Router1 .6"
+        ],
+        [
+         "Bottom",
+         "100.0.0.8 /30",
+         "Router1 .9",
+         "Router3 .10"
+        ],
+        [
+         "Right",
+         "100.0.0.12 /30",
+         "Router2 .14",
+         "Router3 .13"
+        ]
+       ]
+      },
+      "Serial ports: Router0 Se0/3/1 = .1, Se0/3/0 = .5; Router1 Se0/3/0 = .6, Se0/3/1 = .9; Router2 Se0/3/1 = .2, Se0/3/0 = .14; Router3 Se0/3/0 = .13, Se0/3/1 = .10.",
+      "PCs use .2 and the next address in the same LAN, with the same mask and the gateway of their own LAN."
+     ],
+     "friend": [
+      "Friend, four routers sit at the corners of a rectangle, joined by four cables. Each router also looks after two LANs.",
+      "A cable between two routers is a **link**, and it gets its own small network, a /30. A /30 has only two usable addresses, so **one address goes on each router**. Never put both addresses on the same router.",
+      {
+       "table": [
+        [
+         "Link",
+         "Router A",
+         "Router B"
+        ],
+        [
+         "100.0.0.0 /30",
+         ".1",
+         ".2"
+        ],
+        [
+         "100.0.0.4 /30",
+         ".5",
+         ".6"
+        ],
+        [
+         "100.0.0.8 /30",
+         ".9",
+         ".10"
+        ],
+        [
+         "100.0.0.12 /30",
+         ".13",
+         ".14"
+        ]
+       ]
+      },
+      "Each LAN has its own mask: /20, /15, /29 or /26. The router port and the PCs in that LAN use the same mask.",
+      {
+       "tip": "A link is like a road with two doors. One door belongs to the router on the left and the other to the router on the right."
+      }
+     ],
+     "quiz": [
+      {
+       "q": "What mask do the links between the routers use?",
+       "o": [
+        "255.255.255.252 (/30)",
+        "255.255.255.248 (/29)",
+        "255.255.255.192 (/26)",
+        "255.255.240.0 (/20)"
+       ],
+       "a": 0,
+       "e": "Every link is a /30, mask 255.255.255.252.",
+       "s": "A link needs only two addresses, so it is a /30."
+      },
+      {
+       "q": "Which mask do the 172.17.x.x LANs of Router0 use?",
+       "o": [
+        "255.255.240.0 (/20)",
+        "255.255.0.0 (/16)",
+        "255.255.255.240 (/28)",
+        "255.254.0.0 (/15)"
+       ],
+       "a": 0,
+       "e": "172.17.0.0 and 172.17.16.0 are /20 networks.",
+       "s": "/20 is 255.255.240.0."
+      },
+      {
+       "q": "Which mask do the 10.x LANs of Router2 use?",
+       "o": [
+        "255.254.0.0 (/15)",
+        "255.255.240.0 (/20)",
+        "255.255.255.192 (/26)",
+        "255.255.255.248 (/29)"
+       ],
+       "a": 0,
+       "e": "10.0.0.0 and 10.2.0.0 are /15 networks.",
+       "s": "/15 is 255.254.0.0."
+      },
+      {
+       "q": "Which mask do the 192.168.100.x LANs of Router1 use?",
+       "o": [
+        "255.255.255.248 (/29)",
+        "255.255.255.192 (/26)",
+        "255.255.255.252 (/30)",
+        "255.254.0.0 (/15)"
+       ],
+       "a": 0,
+       "e": "192.168.100.0 and 192.168.100.8 are /29 networks.",
+       "s": "/29 is 255.255.255.248."
+      },
+      {
+       "q": "Which mask do the 172.27.x.x LANs of Router3 use?",
+       "o": [
+        "255.255.255.192 (/26)",
+        "255.255.255.248 (/29)",
+        "255.255.240.0 (/20)",
+        "255.254.0.0 (/15)"
+       ],
+       "a": 0,
+       "e": "172.27.0.0 and 172.27.0.64 are /26 networks.",
+       "s": "/26 is 255.255.255.192."
+      },
+      {
+       "q": "On the left link 100.0.0.4 /30, which router has .5?",
+       "o": [
+        "Router0",
+        "Router1",
+        "Router2",
+        "Router3"
+       ],
+       "a": 0,
+       "e": "Router0 has .5 and Router1 has .6.",
+       "s": "Router0 is at the top of the left link."
+      },
+      {
+       "q": "On the bottom link 100.0.0.8 /30, who has .9 and who has .10?",
+       "o": [
+        "Router1 has .9, Router3 has .10",
+        "Router1 has .10, Router3 has .9",
+        "Router2 has .9, Router3 has .10",
+        "Router0 has .9, Router1 has .10"
+       ],
+       "a": 0,
+       "e": "The bottom link joins Router1 (.9) and Router3 (.10).",
+       "s": "Router1 is bottom-left, Router3 is bottom-right."
+      },
+      {
+       "q": "Why can't both addresses of a /30 link go on the same router?",
+       "o": [
+        "A link has two ends, so each end needs its own router",
+        "A /30 has four usable addresses",
+        "The router allows only one serial port",
+        "Serial ports need a different mask"
+       ],
+       "a": 0,
+       "e": "A link joins two routers, so one address goes on each.",
+       "s": "One address per end of the cable."
+      },
+      {
+       "q": "What is the gateway of the LAN 172.17.16.0 /20?",
+       "o": [
+        "172.17.16.1",
+        "172.17.0.1",
+        "172.17.16.0",
+        "172.17.31.255"
+       ],
+       "a": 0,
+       "e": "The gateway is the first usable address, 172.17.16.1, on Router0's port.",
+       "s": "The first usable address of the network is the gateway."
+      }
+     ]
+    },
+    {
+     "id": "s12p4",
+     "title": "Scenario 3: static routes and next hops",
+     "note": [
+      {
+       "list": [
+        "Each router is directly connected to 4 networks (2 LANs and 2 links), so it needs **8 static routes** for all other networks.",
+        "Command: ip route <network> <mask> <next hop>. The next hop is the **other end of the shared link**.",
+        "A neighbour's own networks go to that neighbour. For far networks pick one direction and keep it, so packets never go round in a circle.",
+        "Router0 and Router1 end up with one neighbour on each side, as shown in the table."
+       ]
+      },
+      {
+       "table": [
+        [
+         "Router",
+         "Next hop 100.0.0.x",
+         "Networks sent that way"
+        ],
+        [
+         "Router0",
+         ".2 (Router2)",
+         "10.0.0.0/15, 10.2.0.0/15, 172.27.0.0/26, 172.27.0.64/26, 100.0.0.12/30"
+        ],
+        [
+         "Router0",
+         ".6 (Router1)",
+         "192.168.100.0/29, 192.168.100.8/29, 100.0.0.8/30"
+        ],
+        [
+         "Router1",
+         ".5 (Router0)",
+         "172.17.0.0/20, 172.17.16.0/20, 10.0.0.0/15, 10.2.0.0/15, 100.0.0.0/30"
+        ],
+        [
+         "Router1",
+         ".10 (Router3)",
+         "172.27.0.0/26, 172.27.0.64/26, 100.0.0.12/30"
+        ],
+        [
+         "Router2",
+         ".1 (Router0)",
+         "172.17.0.0/20, 172.17.16.0/20, 192.168.100.0/29, 192.168.100.8/29, 100.0.0.4/30"
+        ],
+        [
+         "Router2",
+         ".13 (Router3)",
+         "172.27.0.0/26, 172.27.0.64/26, 100.0.0.8/30"
+        ],
+        [
+         "Router3",
+         ".14 (Router2)",
+         "10.0.0.0/15, 10.2.0.0/15, 172.17.0.0/20, 172.17.16.0/20, 100.0.0.0/30"
+        ],
+        [
+         "Router3",
+         ".9 (Router1)",
+         "192.168.100.0/29, 192.168.100.8/29, 100.0.0.4/30"
+        ]
+       ]
+      },
+      {
+       "code": "Router0 example:\nip route 10.0.0.0 255.254.0.0 100.0.0.2\nip route 192.168.100.0 255.255.255.248 100.0.0.6"
+      },
+      "Check: show ip route (at Router#) or do show ip route (in config mode). You should see 8 S lines and 4 C lines. Then write to save, and ping between PCs."
+     ],
+     "friend": [
+      "Friend, a router only knows the networks it is plugged into. For everything else you must tell it **which neighbour to hand the packet to**. That neighbour is the **next hop**.",
+      "Each router has 4 networks of its own, so it needs routes for the other 8.",
+      "**How to find the next hop:** look at the link to your neighbour. The next hop is the **other end** of that link, not your own end. Router0's end of the top link is .1, so Router2 is .2.",
+      "Rule: if the network belongs to a neighbour, send it to that neighbour. For a far network, choose one way and keep to it.",
+      {
+       "tip": "Like giving directions: 'for that street, go to the next junction and ask the person standing there'. You only need to know the next person, not the whole way."
+      }
+     ],
+     "quiz": [
+      {
+       "q": "How many static routes does each router in the ring need?",
+       "o": [
+        "8",
+        "4",
+        "6",
+        "12"
+       ],
+       "a": 0,
+       "e": "12 networks in all, 4 connected, so 8 routes.",
+       "s": "There are 8 LANs and 4 links, 4 are directly connected."
+      },
+      {
+       "q": "What is the next hop on Router0 for 10.0.0.0 /15 (Router2's LAN)?",
+       "o": [
+        "100.0.0.2",
+        "100.0.0.6",
+        "100.0.0.5",
+        "100.0.0.14"
+       ],
+       "a": 0,
+       "e": "Router2 is Router0's neighbour on the top link, at 100.0.0.2.",
+       "s": "Use the other end of the top link."
+      },
+      {
+       "q": "What is the next hop on Router0 for 192.168.100.0 /29?",
+       "o": [
+        "100.0.0.6",
+        "100.0.0.2",
+        "100.0.0.1",
+        "100.0.0.9"
+       ],
+       "a": 0,
+       "e": "Router1 is Router0's neighbour on the left link, at 100.0.0.6.",
+       "s": "Use the other end of the left link."
+      },
+      {
+       "q": "What is the next hop on Router1 for 172.17.0.0 /20 (Router0's LAN)?",
+       "o": [
+        "100.0.0.5",
+        "100.0.0.10",
+        "100.0.0.6",
+        "100.0.0.1"
+       ],
+       "a": 0,
+       "e": "Router0 is at 100.0.0.5 on the left link.",
+       "s": "Router1's own end is .6, so the other end is .5."
+      },
+      {
+       "q": "What is the next hop on Router2 for 172.27.0.0 /26 (Router3's LAN)?",
+       "o": [
+        "100.0.0.13",
+        "100.0.0.14",
+        "100.0.0.1",
+        "100.0.0.9"
+       ],
+       "a": 0,
+       "e": "Router3 is at 100.0.0.13 on the right link.",
+       "s": "Router2's own end is .14, so the other end is .13."
+      },
+      {
+       "q": "What is the next hop on Router3 for 10.0.0.0 /15 (Router2's LAN)?",
+       "o": [
+        "100.0.0.14",
+        "100.0.0.13",
+        "100.0.0.9",
+        "100.0.0.2"
+       ],
+       "a": 0,
+       "e": "Router2 is at 100.0.0.14 on the right link.",
+       "s": "Router3's own end is .13, so the other end is .14."
+      },
+      {
+       "q": "What is the next hop on Router3 for 192.168.100.0 /29 (Router1's LAN)?",
+       "o": [
+        "100.0.0.9",
+        "100.0.0.10",
+        "100.0.0.14",
+        "100.0.0.5"
+       ],
+       "a": 0,
+       "e": "Router1 is at 100.0.0.9 on the bottom link.",
+       "s": "Router3's own end is .10, so the other end is .9."
+      },
+      {
+       "q": "Why can't Router3 use 100.0.0.2 as a next hop?",
+       "o": [
+        "It is not on a link that Router3 shares",
+        "It is a broadcast address",
+        "It is not a /30 address",
+        "It belongs to Router3"
+       ],
+       "a": 0,
+       "e": "A next hop must be on a link the router is connected to. 100.0.0.2 is on the top link, which Router3 does not use.",
+       "s": "Only the other ends of your own links can be next hops."
+      },
+      {
+       "q": "What should show ip route list on each router after all routes are typed?",
+       "o": [
+        "8 S lines and 4 C lines",
+        "4 S lines and 8 C lines",
+        "12 S lines",
+        "8 C lines only"
+       ],
+       "a": 0,
+       "e": "8 static routes (S) and 4 connected networks (C).",
+       "s": "S = routes you typed, C = directly connected."
+      }
+     ]
     }
    ]
   },
@@ -6191,6 +6609,207 @@
        "a": 0,
        "e": "Router(config)# config mode (interface, ip route, passwords, hostname).",
        "s": "These are config-mode commands."
+      }
+     ]
+    },
+    {
+     "id": "s14p2",
+     "title": "Errors in scenarios 2 and 3 (errors 4 to 13)",
+     "note": [
+      {
+       "table": [
+        [
+         "No.",
+         "Error",
+         "Reason",
+         "Fix"
+        ],
+        [
+         "4",
+         "Ping failed. Router1 had a route to 192.168.32.0/27, a network that does not exist",
+         "Typed 32 in the wrong octet; the correct network was 192.168.1.32/27",
+         "no ip route the wrong one, add the correct one, ping again"
+        ],
+        [
+         "5",
+         "Both addresses of one /30 link on the same router",
+         "A /30 link has two ends, so the two addresses go on two different routers",
+         "Write each link as left router and right router"
+        ],
+        [
+         "6",
+         "Wrong mask on Router0 LAN ports (/28)",
+         "The network 172.17.0.0 is /20 = 255.255.240.0",
+         "Use the mask of the network on every port"
+        ],
+        [
+         "7",
+         "Wrong mask on the PCs (255.255.0.0)",
+         "The PC must use the same mask as its network (255.255.240.0)",
+         "PC mask = router port mask"
+        ],
+        [
+         "8",
+         "Changed the wrong serial port (0/3/0 instead of 0/3/1)",
+         "Did not read the port number at the end",
+         "Read the port number first, then check show ip interface brief"
+        ],
+        [
+         "9",
+         "Wrote 100.0.09 instead of 100.0.0.9 in the plan",
+         "A missing dot",
+         "An IPv4 address has four numbers and three dots"
+        ],
+        [
+         "10",
+         "Router LAN ports showed Down",
+         "A port stays down until no shutdown",
+         "interface gigabitethernet 0/0, no shutdown, then show ip interface brief"
+        ],
+        [
+         "11",
+         "Typed 100.0.0.8 255.255.255.252 100.0.0.6 and got Invalid input",
+         "Left out ip route at the start",
+         "Type ip route <network> <mask> <next hop>"
+        ],
+        [
+         "12",
+         "Used 100.0.0.6 (Router1) for Router2's LANs 10.0.0.0/15 and 10.2.0.0/15",
+         "A neighbour's own networks go to that neighbour, at 100.0.0.2",
+         "no ip route, then ip route with next hop 100.0.0.2"
+        ],
+        [
+         "13",
+         "Typed do show ip route at Router#",
+         "do is used only in config mode",
+         "At Router# type show ip route; in config mode type do show ip route"
+        ]
+       ]
+      },
+      "**A serial port shows Down** until both ends are configured and switched on (no shutdown).",
+      "**Checks to find mistakes:** (1) every link has two different routers, both addresses in the same /30; (2) every port and PC uses the mask of its network; (3) every port is switched on; (4) PC gateway = the router port on its own LAN; (5) read the port name before typing."
+     ],
+     "friend": [
+      "Friend, these are the mistakes I made in scenarios 2 and 3, so you don't have to!",
+      "**Wrong network number (error 4).** I typed 192.168.32.0 when I meant 192.168.1.32. The router accepted it, but it was a network that does not exist, so the ping failed. Always compare each S line in show ip route with your plan.",
+      "**Both ends of a link on one router (error 5).** A link has two ends, so the two addresses of a /30 go on two different routers.",
+      "**Wrong masks (errors 6 and 7).** Every port and every PC in a network uses the mask of that network.",
+      "**Wrong port, missing dot, missing words (errors 8, 9, 11).** Read the port name, check the dots, and start every route with ip route.",
+      "**Port Down (error 10).** Run no shutdown on the interface.",
+      "**Wrong next hop (error 12).** For a neighbour's network, use that neighbour, the other end of the shared link.",
+      "**do at the wrong prompt (error 13).** do works only in config mode.",
+      {
+       "tip": "Think of checking a parcel: right address, right pincode (mask), right door (port), right delivery boy (next hop)."
+      }
+     ],
+     "quiz": [
+      {
+       "q": "A router has a route to 192.168.32.0/27 but your LAN is 192.168.1.32/27. What went wrong?",
+       "o": [
+        "The network number was typed in the wrong octet",
+        "The mask was wrong",
+        "The port was shut down",
+        "The cable was loose"
+       ],
+       "a": 0,
+       "e": "Error 4: 32 was typed in the wrong octet, so the route points to a network that does not exist.",
+       "s": "The network number itself was wrong."
+      },
+      {
+       "q": "In which prompt can you type do show ip route?",
+       "o": [
+        "Router(config)#",
+        "Router#",
+        "Router>",
+        "rommon"
+       ],
+       "a": 0,
+       "e": "Error 13: do is used only in config mode.",
+       "s": "At Router# you type show ip route without do."
+      },
+      {
+       "q": "A router port shows Down after you set its address. What do you try first?",
+       "o": [
+        "no shutdown on that interface",
+        "Change the mask",
+        "Delete the router",
+        "Restart the PC"
+       ],
+       "a": 0,
+       "e": "Error 10: a port stays down until no shutdown.",
+       "s": "Switch the port on."
+      },
+      {
+       "q": "Why did Router2's Serial0/3/0 stay Down at first?",
+       "o": [
+        "Router3 at the other end was not configured yet",
+        "Its mask was wrong",
+        "It needs a gateway",
+        "It was a LAN port"
+       ],
+       "a": 0,
+       "e": "A serial link comes up only when both ends are configured and switched on.",
+       "s": "The other end was not ready."
+      },
+      {
+       "q": "You typed 100.0.0.8 255.255.255.252 100.0.0.6 and got Invalid input. Why?",
+       "o": [
+        "ip route was missing at the start",
+        "The mask was wrong",
+        "The next hop was wrong",
+        "The port was down"
+       ],
+       "a": 0,
+       "e": "Error 11: every static route starts with ip route.",
+       "s": "The command word was left out."
+      },
+      {
+       "q": "PCs in 172.17.0.0 /20 use mask 255.255.0.0. What is the mistake?",
+       "o": [
+        "The PC mask must be 255.255.240.0 like the network",
+        "The gateway must be 255.255.240.0",
+        "The IP must end in .255",
+        "There is no mistake"
+       ],
+       "a": 0,
+       "e": "Error 7: PC mask = router port mask.",
+       "s": "The PC and the router port use the same mask."
+      },
+      {
+       "q": "On Router0, which next hop is right for the 10.0.0.0 /15 LAN of Router2?",
+       "o": [
+        "100.0.0.2",
+        "100.0.0.6",
+        "100.0.0.5",
+        "100.0.0.13"
+       ],
+       "a": 0,
+       "e": "Error 12: the neighbour's own network goes to that neighbour, at 100.0.0.2.",
+       "s": "Use the other end of the top link."
+      },
+      {
+       "q": "Both addresses .5 and .6 of 100.0.0.4 /30 were put on Router2. What is the mistake?",
+       "o": [
+        "Each address of a link goes on a different router",
+        "The mask should be /29",
+        "The network is wrong",
+        "Serial ports need no address"
+       ],
+       "a": 0,
+       "e": "Error 5: a link has two ends, one on each router.",
+       "s": "One address per router."
+      },
+      {
+       "q": "What is a quick check after setting an interface address?",
+       "o": [
+        "show ip interface brief",
+        "reload",
+        "enable secret",
+        "banner motd"
+       ],
+       "a": 0,
+       "e": "It lists every port with its address and status.",
+       "s": "It shows ports, addresses and Up or Down."
       }
      ]
     }
@@ -6987,6 +7606,27 @@
      "reload"
     ],
     "from": "s10p5"
+   },
+   {
+    "task": "Scenario 3, Router0: add the route to Router2's LAN 10.0.0.0 /15 via Router2 (100.0.0.2).",
+    "answers": [
+     "ip route 10.0.0.0 255.254.0.0 100.0.0.2"
+    ],
+    "from": "s12p4"
+   },
+   {
+    "task": "Scenario 3, Router0: add the route to Router1's LAN 192.168.100.0 /29 via Router1 (100.0.0.6).",
+    "answers": [
+     "ip route 192.168.100.0 255.255.255.248 100.0.0.6"
+    ],
+    "from": "s12p4"
+   },
+   {
+    "task": "Scenario 3, Router3: add the route to Router1's LAN 192.168.100.8 /29 via Router1 (100.0.0.9).",
+    "answers": [
+     "ip route 192.168.100.8 255.255.255.248 100.0.0.9"
+    ],
+    "from": "s12p4"
    }
   ],
   "routeTask": {
