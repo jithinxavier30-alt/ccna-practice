@@ -1,7 +1,7 @@
 {
  "title": "CCNA Master Class Notes - Jithin",
- "version": "1.3",
- "updated": "2026-12-04",
+ "version": "1.4",
+ "updated": "2026-12-05",
  "sections": [
   {
    "id": "s1",
@@ -6463,6 +6463,273 @@
        "s": "S = routes you typed, C = directly connected."
       }
      ]
+    },
+    {
+     "id": "s12p5",
+     "title": "Scenario 2: steps and commands (4 routers in a chain)",
+     "note": [
+      {
+       "list": [
+        "Place 4 routers (HWIC-2T serial card), 4 switches, 8 PCs.",
+        "Copper straight-through: Router Gig0/0 to Switch, Switch to PC.",
+        "Serial DCE: R0 Se0/3/0 to R1 Se0/3/0, R1 Se0/3/1 to R2 Se0/3/0, R2 Se0/3/1 to R3 Se0/3/0.",
+        "PCs: IP 192.168.X.10 and .11, gateway 192.168.X.1 (X = 1 to 4).",
+        "Do not forget no shutdown on every port. A serial link is up only when both ends are configured and on.",
+        "Link masks (class default): 100.0.0.0 = 255.0.0.0, 150.0.0.0 = 255.255.0.0, 200.0.0.0 = 255.255.255.0."
+       ]
+      },
+      "**Router 0**",
+      {
+       "code": "enable\nconfigure terminal\nhostname R0\ninterface gigabitethernet 0/0\n ip address 192.168.1.1 255.255.255.0\n no shutdown\n exit\ninterface serial 0/3/0\n ip address 100.0.0.1 255.0.0.0\n no shutdown\n exit\nip route 192.168.2.0 255.255.255.0 100.0.0.2\nip route 192.168.3.0 255.255.255.0 100.0.0.2\nip route 192.168.4.0 255.255.255.0 100.0.0.2\nip route 150.0.0.0 255.255.0.0 100.0.0.2\nip route 200.0.0.0 255.255.255.0 100.0.0.2\ndo write"
+      },
+      "**Router 1**",
+      {
+       "code": "interface gigabitethernet 0/0\n ip address 192.168.2.1 255.255.255.0\n no shutdown\n exit\ninterface serial 0/3/0\n ip address 100.0.0.2 255.0.0.0\n no shutdown\n exit\ninterface serial 0/3/1\n ip address 150.0.0.1 255.255.0.0\n no shutdown\n exit\nip route 192.168.1.0 255.255.255.0 100.0.0.1\nip route 192.168.3.0 255.255.255.0 150.0.0.2\nip route 192.168.4.0 255.255.255.0 150.0.0.2\nip route 200.0.0.0 255.255.255.0 150.0.0.2\ndo write"
+      },
+      "**Router 2**",
+      {
+       "code": "interface gigabitethernet 0/0\n ip address 192.168.3.1 255.255.255.0\n no shutdown\n exit\ninterface serial 0/3/0\n ip address 150.0.0.2 255.255.0.0\n no shutdown\n exit\ninterface serial 0/3/1\n ip address 200.0.0.1 255.255.255.0\n no shutdown\n exit\nip route 192.168.1.0 255.255.255.0 150.0.0.1\nip route 192.168.2.0 255.255.255.0 150.0.0.1\nip route 100.0.0.0 255.0.0.0 150.0.0.1\nip route 192.168.4.0 255.255.255.0 200.0.0.2\ndo write"
+      },
+      "**Router 3**",
+      {
+       "code": "interface gigabitethernet 0/0\n ip address 192.168.4.1 255.255.255.0\n no shutdown\n exit\ninterface serial 0/3/0\n ip address 200.0.0.2 255.255.255.0\n no shutdown\n exit\nip route 192.168.1.0 255.255.255.0 200.0.0.1\nip route 192.168.2.0 255.255.255.0 200.0.0.1\nip route 192.168.3.0 255.255.255.0 200.0.0.1\nip route 100.0.0.0 255.0.0.0 200.0.0.1\nip route 150.0.0.0 255.255.0.0 200.0.0.1\ndo write"
+      },
+      "Test: do show ip route on each router (R0 = 5 S, R1 = 4 S, R2 = 4 S, R3 = 5 S), then ping between PCs on different LANs."
+     ],
+     "friend": [
+      "Friend, this is a chain: LAN1 - R0 - R1 - R2 - R3 - LAN4. Each router writes down its own port addresses first, then tells itself how to reach every other network.",
+      "Every router config has the same 3 parts: **1) name the router, 2) give each port an IP and turn it on with no shutdown, 3) add ip route lines for networks that are not directly connected.**",
+      "The next hop is always the **neighbour's address on the shared link**. R0 reaches everything through R1 (100.0.0.2). R3 reaches everything through R2 (200.0.0.1).",
+      {
+       "tip": "Like a row of 4 houses passing a parcel along: each house only needs to know which neighbour to hand it to."
+      }
+     ],
+     "quiz": [
+      {
+       "q": "Which port does Router 0 use for the serial link to Router 1?",
+       "o": [
+        "Se0/3/0",
+        "Se0/3/1",
+        "Gig0/0",
+        "Fa0/0"
+       ],
+       "a": 0,
+       "e": "R0 uses Se0/3/0 (100.0.0.1).",
+       "s": "R0 has only one serial port in use."
+      },
+      {
+       "q": "What command makes a router port work after you set its IP?",
+       "o": [
+        "no shutdown",
+        "shutdown",
+        "exit",
+        "do write"
+       ],
+       "a": 0,
+       "e": "Every port needs no shutdown.",
+       "s": "Ports are off until you turn them on."
+      },
+      {
+       "q": "How many static routes does R0 need?",
+       "o": [
+        "5",
+        "4",
+        "3",
+        "8"
+       ],
+       "a": 0,
+       "e": "R0 needs 5: three LANs and two links.",
+       "s": "Every network that is not directly connected."
+      },
+      {
+       "q": "What is R0's next hop for 192.168.4.0?",
+       "o": [
+        "100.0.0.2",
+        "100.0.0.1",
+        "150.0.0.1",
+        "200.0.0.1"
+       ],
+       "a": 0,
+       "e": "All far networks go through R1 at 100.0.0.2.",
+       "s": "R1 is R0's only neighbour."
+      },
+      {
+       "q": "What is R3's next hop for every network?",
+       "o": [
+        "200.0.0.1",
+        "200.0.0.2",
+        "150.0.0.2",
+        "100.0.0.1"
+       ],
+       "a": 0,
+       "e": "R3's only neighbour is R2 at 200.0.0.1.",
+       "s": "The other end of the 200.0.0.0 link."
+      },
+      {
+       "q": "Which route does R2 send through 200.0.0.2?",
+       "o": [
+        "192.168.4.0",
+        "192.168.1.0",
+        "100.0.0.0",
+        "150.0.0.0"
+       ],
+       "a": 0,
+       "e": "R3's LAN 192.168.4.0 goes to R3 (200.0.0.2).",
+       "s": "R3 is the neighbour on that side."
+      },
+      {
+       "q": "What does do write do?",
+       "o": [
+        "Saves the configuration",
+        "Shows the routes",
+        "Turns a port on",
+        "Removes a route"
+       ],
+       "a": 0,
+       "e": "It saves the configuration.",
+       "s": "write = save."
+      }
+     ]
+    },
+    {
+     "id": "s12p6",
+     "title": "Scenario 3: steps and interface commands",
+     "note": [
+      {
+       "list": [
+        "Place 4 routers (HWIC-2T serial card), 8 switches, 8 PCs. Each router has 2 LANs and 2 serial links.",
+        "Straight-through: Router Gig port to Switch, Switch to PC.",
+        "Serial DCE cables: Router0 Se0/3/0 to Router1 Se0/3/0; Router0 Se0/3/1 to Router2 Se0/3/1; Router1 Se0/3/1 to Router3 Se0/3/1; Router2 Se0/3/0 to Router3 Se0/3/0. Check each cable end by hovering.",
+        "Order: IP table first, then each router's interfaces, then PCs, then routes (routes are in the previous packet).",
+        "Router ports use the gateway (first usable address) of each LAN. Links are /30 = 255.255.255.252.",
+        "Gig0/0 and Gig0/1 are the LAN ports; use the ports you actually connected."
+       ]
+      },
+      "**Router0** (enable, configure terminal, hostname Router0, then:)",
+      {
+       "code": "interface gigabitethernet 0/0\n ip address 172.17.0.1 255.255.240.0\n no shutdown\n exit\ninterface gigabitethernet 0/1\n ip address 172.17.16.1 255.255.240.0\n no shutdown\n exit\ninterface serial 0/3/1\n ip address 100.0.0.1 255.255.255.252\n no shutdown\n exit\ninterface serial 0/3/0\n ip address 100.0.0.5 255.255.255.252\n no shutdown\n exit"
+      },
+      "**Router1** (hostname Router1)",
+      {
+       "code": "interface gigabitethernet 0/0\n ip address 192.168.100.1 255.255.255.248\n no shutdown\n exit\ninterface gigabitethernet 0/1\n ip address 192.168.100.9 255.255.255.248\n no shutdown\n exit\ninterface serial 0/3/0\n ip address 100.0.0.6 255.255.255.252\n no shutdown\n exit\ninterface serial 0/3/1\n ip address 100.0.0.9 255.255.255.252\n no shutdown\n exit"
+      },
+      "**Router2** (hostname Router2)",
+      {
+       "code": "interface gigabitethernet 0/0\n ip address 10.0.0.1 255.254.0.0\n no shutdown\n exit\ninterface gigabitethernet 0/1\n ip address 10.2.0.1 255.254.0.0\n no shutdown\n exit\ninterface serial 0/3/1\n ip address 100.0.0.2 255.255.255.252\n no shutdown\n exit\ninterface serial 0/3/0\n ip address 100.0.0.14 255.255.255.252\n no shutdown\n exit"
+      },
+      "**Router3** (hostname Router3)",
+      {
+       "code": "interface gigabitethernet 0/0\n ip address 172.27.0.1 255.255.255.192\n no shutdown\n exit\ninterface gigabitethernet 0/1\n ip address 172.27.0.65 255.255.255.192\n no shutdown\n exit\ninterface serial 0/3/0\n ip address 100.0.0.13 255.255.255.252\n no shutdown\n exit\ninterface serial 0/3/1\n ip address 100.0.0.10 255.255.255.252\n no shutdown\n exit"
+      },
+      "PCs: IP .2 and the next address of each LAN, the LAN's mask, and the gateway of that LAN.",
+      "Test: do show ip route (8 S and 4 C on each router), do show ip interface brief (all up/up), then ping between PCs on different routers. If a port is down, run no shutdown on it. Finish with do write."
+     ],
+     "friend": [
+      "Friend, first do the **ports**, then the **routes**. Every router gets its two LAN ports and its two serial ports, each with an IP and no shutdown.",
+      "Router ports always take the **first usable address** of the LAN. That address is also the gateway the PCs are given.",
+      "The two serial ports of one router are on two different /30 links. Look at the link table to see which address goes on which port.",
+      {
+       "tip": "Before you start, write each router's four addresses on paper. Typing from a list makes mistakes far less likely."
+      }
+     ],
+     "quiz": [
+      {
+       "q": "Which address does Router0's first LAN port get?",
+       "o": [
+        "172.17.0.1",
+        "172.17.0.0",
+        "172.17.0.2",
+        "172.17.15.255"
+       ],
+       "a": 0,
+       "e": "The first usable address, 172.17.0.1.",
+       "s": "It is also the gateway."
+      },
+      {
+       "q": "Which mask goes on Router2's LAN ports?",
+       "o": [
+        "255.254.0.0",
+        "255.255.240.0",
+        "255.255.255.248",
+        "255.255.255.192"
+       ],
+       "a": 0,
+       "e": "Router2's LANs are /15.",
+       "s": "/15 = 255.254.0.0."
+      },
+      {
+       "q": "Which IP goes on Router1 Se0/3/1?",
+       "o": [
+        "100.0.0.9",
+        "100.0.0.6",
+        "100.0.0.10",
+        "100.0.0.5"
+       ],
+       "a": 0,
+       "e": "Se0/3/1 on Router1 is on the bottom link, .9.",
+       "s": "Se0/3/0 is .6."
+      },
+      {
+       "q": "Which IP goes on Router3 Se0/3/0?",
+       "o": [
+        "100.0.0.13",
+        "100.0.0.10",
+        "100.0.0.14",
+        "100.0.0.9"
+       ],
+       "a": 0,
+       "e": "Router3 Se0/3/0 is on the right link, .13.",
+       "s": "Se0/3/1 is .10."
+      },
+      {
+       "q": "Which port on Router0 has 100.0.0.1?",
+       "o": [
+        "Se0/3/1",
+        "Se0/3/0",
+        "Gig0/0",
+        "Gig0/1"
+       ],
+       "a": 0,
+       "e": "Router0 Se0/3/1 = .1, Se0/3/0 = .5.",
+       "s": "The top link uses Se0/3/1."
+      },
+      {
+       "q": "Which mask goes on the serial ports in Scenario 3?",
+       "o": [
+        "255.255.255.252",
+        "255.255.255.248",
+        "255.255.255.192",
+        "255.0.0.0"
+       ],
+       "a": 0,
+       "e": "All links are /30.",
+       "s": "/30 = 255.255.255.252."
+      },
+      {
+       "q": "What should show ip interface brief show when all is correct?",
+       "o": [
+        "up/up on all used ports",
+        "down/down",
+        "administratively down",
+        "up/down only"
+       ],
+       "a": 0,
+       "e": "All used ports should be up/up.",
+       "s": "If a port is down, run no shutdown."
+      },
+      {
+       "q": "What is the gateway for PCs on 172.27.0.64 /26?",
+       "o": [
+        "172.27.0.65",
+        "172.27.0.64",
+        "172.27.0.1",
+        "172.27.0.127"
+       ],
+       "a": 0,
+       "e": "First usable address, 172.27.0.65.",
+       "s": "It is on Router3's second LAN port."
+      }
+     ]
     }
    ]
   },
@@ -7370,6 +7637,289 @@
      ]
     }
    ]
+  },
+  {
+   "id": "s16",
+   "title": "16. Dynamic routing and default routing",
+   "packets": [
+    {
+     "id": "s16p1",
+     "title": "Dynamic routing (page 74)",
+     "note": [
+      "Dynamic routing makes automatic adjustment of the routes according to the current state of the network. It uses protocols to discover network destinations and the routes to reach them. If one route goes down, an automatic adjustment is made. RIP and OSPF are the best examples.",
+      {
+       "list": [
+        "IGP or EGP",
+        "Distance vector or link state",
+        "Classful or classless"
+       ]
+      },
+      {
+       "table": [
+        [
+         "",
+         "Distance vector",
+         "Distance vector",
+         "Link state",
+         "Link state",
+         "Path vector (EGP)"
+        ],
+        [
+         "Classful",
+         "RIP",
+         "IGRP",
+         "",
+         "",
+         "EGP"
+        ],
+        [
+         "Classless",
+         "RIPv2",
+         "EIGRP",
+         "OSPFv2",
+         "IS-IS",
+         "BGPv4"
+        ],
+        [
+         "IPv6",
+         "RIPng",
+         "EIGRP for IPv6",
+         "OSPFv3",
+         "IS-IS for IPv6",
+         "MP BGP-4 (IPv6)"
+        ]
+       ]
+      },
+      "**Autonomous System (AS):** a collection of routers under a common administration that presents a common, clearly defined routing policy to the Internet. Examples: a large company's internal network, an ISP's network.",
+      {
+       "list": [
+        "**IGP:** routing inside an AS (intra-AS). Examples for IPv4: EIGRP, IS-IS, OSPF and the legacy RIP.",
+        "**EGP:** routing between autonomous systems (inter-AS). BGP is the EGP used today for IPv4."
+       ]
+      },
+      "**Distance vector:** routes are advertised as vectors of distance and direction. Distance is a metric such as hop count; direction is the next-hop router or exit interface. They typically use the Bellman-Ford algorithm. A router only knows the distance or metric to a remote network and the path or interface to use."
+     ],
+     "friend": [
+      "Friend, with static routing you type every route by hand. With **dynamic routing** the routers talk to each other and work the routes out themselves. If a cable fails, they find another way.",
+      "An **Autonomous System** is one organisation's group of routers, like a company network. **IGP** protocols work inside it. **EGP** (BGP) joins different organisations together.",
+      "**Distance vector** means: how far and in which direction. The distance is often the number of routers (hops) on the way.",
+      {
+       "tip": "Static routing is like writing every road on your own map. Dynamic routing is like a satnav that updates itself when a road is closed."
+      }
+     ],
+     "quiz": [
+      {
+       "q": "What does dynamic routing do?",
+       "o": [
+        "Adjusts routes automatically",
+        "Needs every route typed by hand",
+        "Only works for one router",
+        "Stops packets"
+       ],
+       "a": 0,
+       "e": "It adjusts routes automatically to the current state of the network.",
+       "s": "The routers learn routes through protocols."
+      },
+      {
+       "q": "Which two are the best examples of dynamic routing protocols?",
+       "o": [
+        "RIP and OSPF",
+        "ip route and no ip route",
+        "Telnet and SSH",
+        "TCP and UDP"
+       ],
+       "a": 0,
+       "e": "RIP and OSPF.",
+       "s": "They are routing protocols."
+      },
+      {
+       "q": "What is an Autonomous System (AS)?",
+       "o": [
+        "Routers under a common administration with a clear routing policy",
+        "One PC",
+        "A switch",
+        "A cable"
+       ],
+       "a": 0,
+       "e": "A collection of routers under a common administration.",
+       "s": "Example: a company or ISP network."
+      },
+      {
+       "q": "Which type is used for routing inside an AS?",
+       "o": [
+        "IGP",
+        "EGP",
+        "BGP only",
+        "Telnet"
+       ],
+       "a": 0,
+       "e": "IGP is intra-AS routing.",
+       "s": "Interior."
+      },
+      {
+       "q": "Which protocol is the EGP used today for IPv4?",
+       "o": [
+        "BGP",
+        "RIP",
+        "OSPF",
+        "EIGRP"
+       ],
+       "a": 0,
+       "e": "BGP is the EGP used today for IPv4.",
+       "s": "It links autonomous systems."
+      },
+      {
+       "q": "Which of these is classless distance vector?",
+       "o": [
+        "RIPv2",
+        "RIP",
+        "OSPFv2",
+        "BGPv4"
+       ],
+       "a": 0,
+       "e": "RIPv2 and EIGRP are classless distance vector.",
+       "s": "RIP is classful."
+      },
+      {
+       "q": "Which of these is link state?",
+       "o": [
+        "OSPFv2",
+        "RIPv2",
+        "EIGRP",
+        "IGRP"
+       ],
+       "a": 0,
+       "e": "OSPF and IS-IS are link state.",
+       "s": "See the table."
+      },
+      {
+       "q": "In distance vector, what is distance defined as?",
+       "o": [
+        "A metric such as hop count",
+        "A cable length in metres",
+        "The IP class",
+        "The port number"
+       ],
+       "a": 0,
+       "e": "A metric such as hop count.",
+       "s": "Direction is the next hop or exit interface."
+      },
+      {
+       "q": "Which algorithm do distance vector protocols typically use?",
+       "o": [
+        "Bellman-Ford",
+        "Subnetting",
+        "Telnet",
+        "Spanning"
+       ],
+       "a": 0,
+       "e": "Bellman-Ford.",
+       "s": "For best-path route determination."
+      }
+     ]
+    },
+    {
+     "id": "s16p2",
+     "title": "Default routing",
+     "note": [
+      "When there is no route in the routing table to reach a destination, the packet is dropped. For websites like Google, Yahoo, Facebook a router cannot have routes to all of them, as there are thousands of websites. To reach the whole Internet, a router must have a default route configured.",
+      "A default route is used to send packets to destinations whose entry is not in the routing table. Default routes also simplify configuration, as you do not need static route entries for all the networks.",
+      {
+       "code": "ip route 0.0.0.0 0.0.0.0 <next hop>"
+      },
+      {
+       "list": [
+        "ip route = static / default route command",
+        "0.0.0.0 = destination network: any",
+        "0.0.0.0 = mask: any",
+        "<next hop> = go through Router A (the next hop)"
+       ]
+      }
+     ],
+     "friend": [
+      "Friend, a router with no matching route throws the packet away. A **default route** says: 'if you don't know where to send it, send it this way'.",
+      "It is written with all zeros: 0.0.0.0 means any network, and the mask 0.0.0.0 means any mask. Then you add the next hop.",
+      "This saves typing thousands of routes. One line covers everything not already in the table.",
+      {
+       "tip": "Like a post office: letters with no known sorting route all go to the main office in the next town."
+      }
+     ],
+     "quiz": [
+      {
+       "q": "What happens when no route matches a destination?",
+       "o": [
+        "The packet is dropped",
+        "The packet is saved",
+        "It goes to the switch",
+        "It is sent twice"
+       ],
+       "a": 0,
+       "e": "The packet is dropped.",
+       "s": "This is why a default route helps."
+      },
+      {
+       "q": "Which command sets a default route?",
+       "o": [
+        "ip route 0.0.0.0 0.0.0.0 <next hop>",
+        "ip route 255.255.255.255 0.0.0.0",
+        "no ip route",
+        "show ip route"
+       ],
+       "a": 0,
+       "e": "ip route 0.0.0.0 0.0.0.0 <next hop>.",
+       "s": "All zeros for network and mask."
+      },
+      {
+       "q": "In a default route, what does the destination network 0.0.0.0 mean?",
+       "o": [
+        "Any network",
+        "Only the local network",
+        "Broadcast",
+        "Loopback only"
+       ],
+       "a": 0,
+       "e": "Destination network: any.",
+       "s": "Mask also 0.0.0.0 = any."
+      },
+      {
+       "q": "Why do we use default routes for the Internet?",
+       "o": [
+        "There are thousands of websites, too many to add routes for",
+        "Routers cannot read static routes",
+        "Websites have no IP",
+        "Switches need them"
+       ],
+       "a": 0,
+       "e": "It is not possible to add routes for the whole Internet.",
+       "s": "One default route covers it."
+      },
+      {
+       "q": "What does <next hop> mean in the default route?",
+       "o": [
+        "Go through Router A",
+        "The mask",
+        "The port number",
+        "The hostname"
+       ],
+       "a": 0,
+       "e": "Go through the next hop router.",
+       "s": "The neighbour that gets the packet."
+      },
+      {
+       "q": "What else do default routes help with?",
+       "o": [
+        "Simplifying configuration",
+        "Cable crimping",
+        "Changing hostname",
+        "Password recovery"
+       ],
+       "a": 0,
+       "e": "They simplify configuration, as you need not make static routes for all networks.",
+       "s": "One line instead of many."
+      }
+     ]
+    }
+   ]
   }
  ],
  "commands": {
@@ -7627,6 +8177,41 @@
      "ip route 192.168.100.8 255.255.255.248 100.0.0.9"
     ],
     "from": "s12p4"
+   },
+   {
+    "task": "Scenario 2, R0: add the route to LAN 192.168.2.0 /24 via 100.0.0.2.",
+    "answers": [
+     "ip route 192.168.2.0 255.255.255.0 100.0.0.2"
+    ],
+    "from": "s12p5"
+   },
+   {
+    "task": "Scenario 2, R3: add the route to LAN 192.168.1.0 /24 via 200.0.0.1.",
+    "answers": [
+     "ip route 192.168.1.0 255.255.255.0 200.0.0.1"
+    ],
+    "from": "s12p5"
+   },
+   {
+    "task": "Scenario 3, Router0: give Gig0/0 the address 172.17.0.1 (mask /20). Type the ip address command.",
+    "answers": [
+     "ip address 172.17.0.1 255.255.240.0"
+    ],
+    "from": "s12p6"
+   },
+   {
+    "task": "Scenario 3, Router2 Se0/3/0: type the ip address command for 100.0.0.14 (/30).",
+    "answers": [
+     "ip address 100.0.0.14 255.255.255.252"
+    ],
+    "from": "s12p6"
+   },
+   {
+    "task": "Add a default route using next hop 100.0.0.2.",
+    "answers": [
+     "ip route 0.0.0.0 0.0.0.0 100.0.0.2"
+    ],
+    "from": "s16p2"
    }
   ],
   "routeTask": {
