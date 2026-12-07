@@ -1,7 +1,7 @@
 {
  "title": "CCNA Master Class Notes - Jithin",
- "version": "1.4",
- "updated": "2026-12-05",
+ "version": "1.5",
+ "updated": "2026-12-07",
  "sections": [
   {
    "id": "s1",
@@ -7697,7 +7697,8 @@
         "**EGP:** routing between autonomous systems (inter-AS). BGP is the EGP used today for IPv4."
        ]
       },
-      "**Distance vector:** routes are advertised as vectors of distance and direction. Distance is a metric such as hop count; direction is the next-hop router or exit interface. They typically use the Bellman-Ford algorithm. A router only knows the distance or metric to a remote network and the path or interface to use."
+      "**Distance vector:** routes are advertised as vectors of distance and direction. Distance is a metric such as hop count; direction is the next-hop router or exit interface. They typically use the Bellman-Ford algorithm. A router only knows the distance or metric to a remote network and the path or interface to use.",
+      "Distance vector (page 75): these protocols do not have an actual map of the network topology. RIP is an example of a distance vector routing protocol, while EIGRP is an advanced distance vector routing protocol."
      ],
      "friend": [
       "Friend, with static routing you type every route by hand. With **dynamic routing** the routers talk to each other and work the routes out themselves. If a cable fails, they find another way.",
@@ -7916,6 +7917,576 @@
        "a": 0,
        "e": "They simplify configuration, as you need not make static routes for all networks.",
        "s": "One line instead of many."
+      }
+     ]
+    },
+    {
+     "id": "s16p3",
+     "title": "Link-state, classful and classless protocols",
+     "note": [
+      "**Link-state routing protocols:** in contrast to distance vector, a router with a link-state protocol can create a complete view, or topology, of the network by gathering information from all the other routers. It uses the shortest path first (SPF) algorithm and creates an abstract of the exact topology of the entire internetwork, or at least of the partition in which the router is situated. It is like having a complete map of the network topology. OSPF and IS-IS are examples.",
+      "**Classful routing protocols:**",
+      {
+       "list": [
+        "Do not send subnet mask information in routing updates.",
+        "Do not support VLSM.",
+        "Cannot support discontiguous networks and supernets.",
+        "Examples: RIPv1 and IGRP."
+       ]
+      },
+      "**Classless routing protocols:**",
+      {
+       "list": [
+        "Advertise subnet mask information in the routing updates to neighbours.",
+        "So they support discontiguous networks (subnets of the same major network separated by a different major network) and VLSM.",
+        "Examples: RIPv2, EIGRP, OSPF, IS-IS and BGP."
+       ]
+      }
+     ],
+     "friend": [
+      "Friend, **link-state** routers share what they know until every router has the same full map. Then each works out the shortest path itself (the SPF algorithm). **Distance vector** routers have no map. They only know how far and in which direction.",
+      "**Classful** protocols do not send the subnet mask with their updates, so they cannot handle different mask sizes (VLSM). **Classless** protocols send the mask, so they can.",
+      "Quick lists: classful = RIPv1, IGRP. Classless = RIPv2, EIGRP, OSPF, IS-IS, BGP.",
+      {
+       "tip": "Link-state is like everyone holding the same city map. Distance vector is like only asking: 'which way and how far?'"
+      }
+     ],
+     "quiz": [
+      {
+       "q": "Which protocol type gives a router a complete map of the network?",
+       "o": [
+        "Link-state",
+        "Distance vector",
+        "Classful",
+        "Static"
+       ],
+       "a": 0,
+       "e": "A link-state router builds a complete view of the topology.",
+       "s": "It gathers information from all other routers."
+      },
+      {
+       "q": "Which algorithm does link-state use?",
+       "o": [
+        "Shortest path first (SPF)",
+        "Bellman-Ford",
+        "Telnet",
+        "CIDR"
+       ],
+       "a": 0,
+       "e": "Link state uses SPF.",
+       "s": "Bellman-Ford is used by distance vector."
+      },
+      {
+       "q": "Which two are link-state protocols?",
+       "o": [
+        "OSPF and IS-IS",
+        "RIP and IGRP",
+        "RIPv2 and EIGRP",
+        "BGP and EGP"
+       ],
+       "a": 0,
+       "e": "OSPF and IS-IS.",
+       "s": "See page 75."
+      },
+      {
+       "q": "Do classful protocols send subnet mask information in updates?",
+       "o": [
+        "No",
+        "Yes",
+        "Only for IPv6",
+        "Only for BGP"
+       ],
+       "a": 0,
+       "e": "Classful protocols do not send the mask.",
+       "s": "So they do not support VLSM."
+      },
+      {
+       "q": "Which two are classful?",
+       "o": [
+        "RIPv1 and IGRP",
+        "RIPv2 and EIGRP",
+        "OSPF and IS-IS",
+        "BGP and OSPF"
+       ],
+       "a": 0,
+       "e": "RIPv1 and IGRP.",
+       "s": "The others are classless."
+      },
+      {
+       "q": "Which of these is classless?",
+       "o": [
+        "EIGRP",
+        "RIPv1",
+        "IGRP",
+        "EGP"
+       ],
+       "a": 0,
+       "e": "EIGRP is classless.",
+       "s": "RIPv1 and IGRP are classful."
+      },
+      {
+       "q": "What can classless protocols support that classful cannot?",
+       "o": [
+        "Discontiguous networks and VLSM",
+        "Only IPv6",
+        "Only one router",
+        "Static routes"
+       ],
+       "a": 0,
+       "e": "Discontiguous networks and VLSM.",
+       "s": "They advertise the mask."
+      },
+      {
+       "q": "A distance vector protocol has what kind of map of the network?",
+       "o": [
+        "No actual map",
+        "A complete map",
+        "A map of the AS only",
+        "A map of the switch"
+       ],
+       "a": 0,
+       "e": "Distance vector protocols do not have an actual map.",
+       "s": "Link-state has the map."
+      },
+      {
+       "q": "Which is an advanced distance vector protocol?",
+       "o": [
+        "EIGRP",
+        "OSPF",
+        "IS-IS",
+        "BGP"
+       ],
+       "a": 0,
+       "e": "EIGRP is an advanced distance vector protocol.",
+       "s": "RIP is the basic example."
+      }
+     ]
+    },
+    {
+     "id": "s16p4",
+     "title": "Administrative distance and routing metrics",
+     "note": [
+      {
+       "list": [
+        "AD defines the preference of a routing source (routing protocols, static routes, even directly connected networks), from most to least preferable.",
+        "Cisco routers use AD to select the best path when they learn the same destination network from two or more different routing sources.",
+        "AD is an integer from 0 to 255. The lower the value, the more preferred the source.",
+        "AD 0 is the most preferred. Only a directly connected network has AD 0, and it cannot be changed.",
+        "AD 255 means the router will not believe the source of that route, and it is not installed in the routing table.",
+        "It defines how reliable a routing protocol is."
+       ]
+      },
+      {
+       "table": [
+        [
+         "Route source",
+         "Default AD"
+        ],
+        [
+         "Connected interface",
+         "0"
+        ],
+        [
+         "Static route",
+         "1"
+        ],
+        [
+         "External BGP",
+         "20"
+        ],
+        [
+         "EIGRP",
+         "90"
+        ],
+        [
+         "OSPF",
+         "110"
+        ],
+        [
+         "RIP",
+         "120"
+        ],
+        [
+         "External EIGRP",
+         "170"
+        ],
+        [
+         "Internal BGP",
+         "200"
+        ],
+        [
+         "Unknown",
+         "255 (not used)"
+        ]
+       ]
+      },
+      "**Routing metrics:** numerical values associated with specific routes, used to prefer routes from most to least preferred. The lower the metric, the more preferred the route. The route with the lowest metric (least cost, best route) is placed in the routing table. Different algorithms use different variables. Metrics of one protocol are usually incompatible with those of another. Metrics may be based on:",
+      {
+       "list": [
+        "**Bandwidth:** the amount of data carried from one point to another in a given period.",
+        "**Cost:** communication cost.",
+        "**Delay:** the time needed to move a packet from source to destination. In Cisco IOS, interface delay is in microseconds (µs).",
+        "**Load:** in general computing, the amount of work a resource such as the CPU is performing.",
+        "**Path length:** total length of the path from the local router to the destination. RIP counts hops. BGP counts the autonomous systems traversed.",
+        "**Reliability:** unless stated otherwise, the dependability of network links or interfaces."
+       ]
+      }
+     ],
+     "friend": [
+      "Friend, if a router hears about the same network from two sources, **AD** decides which one it trusts. **Lower AD wins.** Connected = 0, static = 1, RIP = 120.",
+      "So a static route (1) beats RIP (120) for the same network.",
+      "**Metric** is different. It compares routes **inside one protocol**. The lowest metric wins. For RIP the metric is hop count.",
+      "Remember: AD = which source to trust. Metric = which route is best within that source.",
+      {
+       "tip": "AD is like choosing whose advice to believe. Metric is then choosing the shortest road among that person's suggestions."
+      }
+     ],
+     "quiz": [
+      {
+       "q": "What does administrative distance (AD) define?",
+       "o": [
+        "The preference of a routing source",
+        "The cable length",
+        "The number of hosts",
+        "The subnet mask"
+       ],
+       "a": 0,
+       "e": "AD is the preference of a routing source.",
+       "s": "Lower is better."
+      },
+      {
+       "q": "What is the range of AD values?",
+       "o": [
+        "0 to 255",
+        "1 to 100",
+        "0 to 15",
+        "1 to 1024"
+       ],
+       "a": 0,
+       "e": "AD is an integer from 0 to 255.",
+       "s": "255 means not trusted."
+      },
+      {
+       "q": "Which route source has AD 0?",
+       "o": [
+        "Connected interface",
+        "Static route",
+        "RIP",
+        "OSPF"
+       ],
+       "a": 0,
+       "e": "Only a directly connected network has AD 0.",
+       "s": "It cannot be changed."
+      },
+      {
+       "q": "What is the default AD of a static route?",
+       "o": [
+        "1",
+        "0",
+        "90",
+        "120"
+       ],
+       "a": 0,
+       "e": "Static route = 1.",
+       "s": "Connected = 0."
+      },
+      {
+       "q": "What is the default AD of RIP?",
+       "o": [
+        "120",
+        "110",
+        "90",
+        "170"
+       ],
+       "a": 0,
+       "e": "RIP = 120.",
+       "s": "OSPF = 110."
+      },
+      {
+       "q": "What is the default AD of OSPF?",
+       "o": [
+        "110",
+        "120",
+        "90",
+        "200"
+       ],
+       "a": 0,
+       "e": "OSPF = 110.",
+       "s": "EIGRP is 90."
+      },
+      {
+       "q": "What is the default AD of EIGRP?",
+       "o": [
+        "90",
+        "110",
+        "120",
+        "20"
+       ],
+       "a": 0,
+       "e": "EIGRP = 90.",
+       "s": "Lower than OSPF and RIP."
+      },
+      {
+       "q": "What does AD 255 mean?",
+       "o": [
+        "The route is not used or installed",
+        "The best route",
+        "A directly connected route",
+        "A static route"
+       ],
+       "a": 0,
+       "e": "The router will not believe the source and does not install the route.",
+       "s": "255 is the least preferred."
+      },
+      {
+       "q": "RIP and a static route both give the same network. Which one is used?",
+       "o": [
+        "The static route",
+        "RIP",
+        "Both at once",
+        "Neither"
+       ],
+       "a": 0,
+       "e": "Static (AD 1) is lower than RIP (AD 120).",
+       "s": "Lower AD is preferred."
+      },
+      {
+       "q": "Which metric does RIP use?",
+       "o": [
+        "Hop count",
+        "Bandwidth",
+        "Load",
+        "Reliability"
+       ],
+       "a": 0,
+       "e": "RIP counts hops.",
+       "s": "BGP counts autonomous systems."
+      },
+      {
+       "q": "In Cisco IOS, in what unit is interface delay?",
+       "o": [
+        "Microseconds (µs)",
+        "Seconds",
+        "Hops",
+        "Megabytes"
+       ],
+       "a": 0,
+       "e": "Microseconds.",
+       "s": "See the metrics list."
+      },
+      {
+       "q": "A route with a lower metric is...",
+       "o": [
+        "More preferred",
+        "Less preferred",
+        "Ignored",
+        "Always static"
+       ],
+       "a": 0,
+       "e": "The lower the metric, the more preferred the route.",
+       "s": "It is the best route."
+      }
+     ]
+    },
+    {
+     "id": "s16p5",
+     "title": "RIP v1, RIP v2 and configuration in Packet Tracer",
+     "note": [
+      "**RIP v1:**",
+      {
+       "list": [
+        "Dynamic routing protocol, IGP, distance vector.",
+        "AD value is 120.",
+        "Classful routing (does not support CIDR or VLSM).",
+        "Uses broadcasting (255.255.255.255).",
+        "Metric is hop count.",
+        "Maximum hop count is 15 and 16 is unreachable.",
+        "Unsuitable for large networks.",
+        "Algorithm is Bellman-Ford."
+       ]
+      },
+      "**RIP v2:**",
+      {
+       "list": [
+        "Classless routing (supports VLSM or CIDR).",
+        "Uses multicasting (224.0.0.9)."
+       ]
+      },
+      "**Do in Packet Tracer** (same network as static Scenario 1: R1 Fa0/0 with 192.168.1.0/24, R2 Fa0/0 with 192.168.2.0/24, R1 Se0/0/0 to R2 Se0/0/0 on 100.0.0.0/8):",
+      {
+       "list": [
+        "Build the network and set the interface IPs, host IPs and gateways. Turn ports on with no shutdown.",
+        "Remove the static routes first: no ip route 192.168.2.0 255.255.255.0 100.0.0.2 (R1) and no ip route 192.168.1.0 255.255.255.0 100.0.0.1 (R2).",
+        "Configure RIP v1 (below). Test with do show ip route and ping Host 1 to Host 3.",
+        "Remove RIP with no router rip on both routers.",
+        "Configure RIP v2 (below) and test again. Save with do write."
+       ]
+      },
+      "**Configuring RIP v1**",
+      {
+       "code": "R1(config)#router rip\nR1(config-router)#network 192.168.1.0\nR1(config-router)#network 100.0.0.0\n\nR2(config)#router rip\nR2(config-router)#network 192.168.2.0\nR2(config-router)#network 100.0.0.0"
+      },
+      "For removing RIP: R1 & R2(config)#no router rip",
+      "**Configuring RIP v2**",
+      {
+       "code": "R1(config)#router rip\nR1(config-router)#version 2\nR1(config-router)#network 192.168.1.0\nR1(config-router)#network 100.0.0.0\n\nR2(config)#router rip\nR2(config-router)#version 2\nR2(config-router)#network 192.168.2.0\nR2(config-router)#network 100.0.0.0"
+      },
+      "For removing RIP: R1 & R2(config)#no router rip"
+     ],
+     "friend": [
+      "Friend, with RIP you do not type routes. You just tell each router **which of its own networks to share**: the LAN and the link. The routers then tell each other.",
+      "On R1 you list 192.168.1.0 and 100.0.0.0. On R2 you list 192.168.2.0 and 100.0.0.0. The shared link 100.0.0.0 is on both.",
+      "RIP v2 is the same, with one extra line: **version 2**.",
+      "v1 is classful and uses broadcast (255.255.255.255). v2 is classless and uses multicast (224.0.0.9).",
+      "Maximum 15 hops. 16 means unreachable.",
+      {
+       "tip": "Static routing is writing every address by hand. With RIP you only tell the router which streets it owns, and it shares them with its neighbour."
+      }
+     ],
+     "quiz": [
+      {
+       "q": "What is the AD value of RIP?",
+       "o": [
+        "120",
+        "110",
+        "90",
+        "1"
+       ],
+       "a": 0,
+       "e": "RIP's AD is 120.",
+       "s": "See the AD table."
+      },
+      {
+       "q": "Which metric does RIP use?",
+       "o": [
+        "Hop count",
+        "Bandwidth",
+        "Delay",
+        "Load"
+       ],
+       "a": 0,
+       "e": "Hop count.",
+       "s": "Metric is hop count."
+      },
+      {
+       "q": "What is the maximum hop count in RIP?",
+       "o": [
+        "15",
+        "16",
+        "255",
+        "10"
+       ],
+       "a": 0,
+       "e": "15 is the maximum. 16 is unreachable.",
+       "s": "16 = unreachable."
+      },
+      {
+       "q": "What does RIP v1 use to send updates?",
+       "o": [
+        "Broadcasting (255.255.255.255)",
+        "Multicasting (224.0.0.9)",
+        "Unicast only",
+        "Telnet"
+       ],
+       "a": 0,
+       "e": "RIP v1 uses broadcasting 255.255.255.255.",
+       "s": "v2 uses multicast."
+      },
+      {
+       "q": "What does RIP v2 use to send updates?",
+       "o": [
+        "Multicasting (224.0.0.9)",
+        "Broadcasting (255.255.255.255)",
+        "Unicast only",
+        "SSH"
+       ],
+       "a": 0,
+       "e": "RIP v2 uses multicasting 224.0.0.9.",
+       "s": "v1 uses broadcast."
+      },
+      {
+       "q": "Which RIP version is classless?",
+       "o": [
+        "RIP v2",
+        "RIP v1",
+        "Both",
+        "Neither"
+       ],
+       "a": 0,
+       "e": "RIP v2 is classless (VLSM, CIDR).",
+       "s": "v1 is classful."
+      },
+      {
+       "q": "Which algorithm does RIP use?",
+       "o": [
+        "Bellman-Ford",
+        "SPF",
+        "Spanning tree",
+        "Telnet"
+       ],
+       "a": 0,
+       "e": "Bellman-Ford.",
+       "s": "RIP is distance vector."
+      },
+      {
+       "q": "Is RIP suitable for large networks?",
+       "o": [
+        "No",
+        "Yes",
+        "Only v2",
+        "Only over serial"
+       ],
+       "a": 0,
+       "e": "RIP is unsuitable for large networks.",
+       "s": "Maximum is 15 hops."
+      },
+      {
+       "q": "What command starts RIP on a router?",
+       "o": [
+        "router rip",
+        "rip start",
+        "ip rip",
+        "network rip"
+       ],
+       "a": 0,
+       "e": "router rip, in config mode.",
+       "s": "Then add the network lines."
+      },
+      {
+       "q": "Which extra line makes it RIP v2?",
+       "o": [
+        "version 2",
+        "ip version 2",
+        "rip 2",
+        "network 2"
+       ],
+       "a": 0,
+       "e": "version 2, under router rip.",
+       "s": "It goes before the network lines."
+      },
+      {
+       "q": "Which networks do you enter on R1 under router rip?",
+       "o": [
+        "192.168.1.0 and 100.0.0.0",
+        "192.168.2.0 and 100.0.0.0",
+        "192.168.1.0 and 192.168.2.0",
+        "100.0.0.1 only"
+       ],
+       "a": 0,
+       "e": "R1 lists its own LAN 192.168.1.0 and the link 100.0.0.0.",
+       "s": "R2 lists 192.168.2.0 and 100.0.0.0."
+      },
+      {
+       "q": "How do you remove RIP from a router?",
+       "o": [
+        "no router rip",
+        "no rip",
+        "delete rip",
+        "exit rip"
+       ],
+       "a": 0,
+       "e": "no router rip in config mode.",
+       "s": "Do it on both routers."
       }
      ]
     }
@@ -8212,6 +8783,41 @@
      "ip route 0.0.0.0 0.0.0.0 100.0.0.2"
     ],
     "from": "s16p2"
+   },
+   {
+    "task": "R1: start RIP.",
+    "answers": [
+     "router rip"
+    ],
+    "from": "s16p5"
+   },
+   {
+    "task": "R1 (in router rip): add its LAN 192.168.1.0 to RIP.",
+    "answers": [
+     "network 192.168.1.0"
+    ],
+    "from": "s16p5"
+   },
+   {
+    "task": "R2 (in router rip): add the link network 100.0.0.0 to RIP.",
+    "answers": [
+     "network 100.0.0.0"
+    ],
+    "from": "s16p5"
+   },
+   {
+    "task": "Make RIP use version 2 (in router rip).",
+    "answers": [
+     "version 2"
+    ],
+    "from": "s16p5"
+   },
+   {
+    "task": "Remove RIP from a router (in config mode).",
+    "answers": [
+     "no router rip"
+    ],
+    "from": "s16p5"
    }
   ],
   "routeTask": {
@@ -8293,6 +8899,22 @@
    {
     "cmd": "confreg 0x2142",
     "prompt": "rommon"
+   },
+   {
+    "cmd": "router rip",
+    "prompt": "Router(config)#"
+   },
+   {
+    "cmd": "network 192.168.1.0",
+    "prompt": "Router(config-router)#"
+   },
+   {
+    "cmd": "version 2",
+    "prompt": "Router(config-router)#"
+   },
+   {
+    "cmd": "no router rip",
+    "prompt": "Router(config)#"
    }
   ],
   "prompts": [
@@ -8300,6 +8922,7 @@
    "Router#",
    "Router(config)#",
    "Router(config-if)#",
+   "Router(config-router)#",
    "Router(config-line)#",
    "rommon"
   ]
